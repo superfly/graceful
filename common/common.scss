@@ -597,3 +597,37 @@ body.has-full-page-chat {
 .recent-topics {
   max-width: none !important;
 }
+
+.analytics-consent {
+  position: fixed;
+
+  // Rides above the composer and its collapsed draft bar.
+  bottom: var(--composer-height, 0);
+  left: 0;
+  right: 0;
+  z-index: 300;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+  padding: 1em;
+  background: var(--secondary);
+  color: var(--primary);
+  border-top: 1px solid var(--primary-low);
+
+  p {
+    margin: 0;
+    flex: 1 1 20em;
+  }
+}
+
+// The composer fills the window in fullscreen mode and on small screens.
+html.fullscreen-composer .analytics-consent {
+  display: none;
+}
+
+@media (width < 40rem) {
+  html.composer-open .analytics-consent {
+    display: none;
+  }
+}
