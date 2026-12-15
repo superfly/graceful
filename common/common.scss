@@ -600,11 +600,11 @@ body.has-full-page-chat {
 
 .analytics-consent {
   position: fixed;
-  bottom: 0;
+
+  // Rides above the composer and its collapsed draft bar.
+  bottom: var(--composer-height, 0);
   left: 0;
   right: 0;
-
-  // Below the composer (400) so its buttons stay reachable.
   z-index: 300;
   display: flex;
   flex-wrap: wrap;
@@ -618,5 +618,16 @@ body.has-full-page-chat {
   p {
     margin: 0;
     flex: 1 1 20em;
+  }
+}
+
+// The composer fills the window in fullscreen mode and on small screens.
+html.fullscreen-composer .analytics-consent {
+  display: none;
+}
+
+@media (width < 40rem) {
+  html.composer-open .analytics-consent {
+    display: none;
   }
 }
