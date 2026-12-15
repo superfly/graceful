@@ -21,3 +21,110 @@
     document.head.appendChild(script);
   }
 </script>
+
+<script>
+  // Plausible Analytics loads only after the visitor accepts. The choice is
+  // kept in this browser's localStorage. A link to #privacy-choices anywhere
+  // on the site reopens the banner.
+  (function () {
+    const STORAGE_KEY = "analytics_consent";
+    const PLAUSIBLE_SCRIPT_URL = "https://plausible.io/js/script.hash.js";
+    const PLAUSIBLE_DOMAIN = "community.fly.io";
+    const BANNER_TEXT =
+      "We use Plausible Analytics to count visits to this forum. It loads only if you accept.";
+    const PRIVACY_POLICY_URL = "https://fly.io/legal/privacy-policy/";
+
+    function storedChoice() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch {
+        return null;
+      }
+    }
+
+    function plausibleTag() {
+      return document.querySelector("script[data-analytics-consent]");
+    }
+
+    function loadPlausible() {
+      if (plausibleTag()) {
+        return;
+      }
+      const script = document.createElement("script");
+      script.defer = true;
+      script.src = PLAUSIBLE_SCRIPT_URL;
+      script.dataset.domain = PLAUSIBLE_DOMAIN;
+      script.dataset.analyticsConsent = "";
+      document.head.appendChild(script);
+    }
+
+    function decide(choice, banner) {
+      try {
+        localStorage.setItem(STORAGE_KEY, choice);
+      } catch {
+        // Storage is unavailable: the choice holds for this page only.
+      }
+      banner.remove();
+      if (choice === "granted") {
+        loadPlausible();
+      } else if (plausibleTag()) {
+        // Plausible is already running on this page; a reload drops it.
+        window.location.reload();
+      }
+    }
+
+    function showBanner() {
+      if (document.querySelector(".analytics-consent")) {
+        return;
+      }
+      const banner = document.createElement("div");
+      banner.className = "analytics-consent";
+      banner.setAttribute("role", "region");
+      banner.setAttribute("aria-label", "Analytics consent");
+
+      const text = document.createElement("p");
+      text.textContent = BANNER_TEXT + " ";
+      const link = document.createElement("a");
+      link.href = PRIVACY_POLICY_URL;
+      link.textContent = "Privacy policy";
+      text.appendChild(link);
+      banner.appendChild(text);
+
+      [
+        ["granted", "Accept"],
+        ["denied", "Decline"],
+      ].forEach(([choice, label]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn btn-default";
+        button.textContent = label;
+        button.addEventListener("click", () => decide(choice, banner));
+        banner.appendChild(button);
+      });
+
+      document.body.appendChild(banner);
+    }
+
+    function start() {
+      document.addEventListener("click", (event) => {
+        if (event.target.closest('a[href="#privacy-choices"]')) {
+          event.preventDefault();
+          showBanner();
+        }
+      });
+
+      const choice = storedChoice();
+      if (choice === "granted") {
+        loadPlausible();
+      } else if (choice !== "denied" && !navigator.globalPrivacyControl) {
+        showBanner();
+      }
+    }
+
+    if (document.body) {
+      start();
+    } else {
+      document.addEventListener("DOMContentLoaded", start);
+    }
+  })();
+</script>
