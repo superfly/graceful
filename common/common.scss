@@ -603,7 +603,9 @@ body.has-full-page-chat {
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
+
+  // Below the composer (400) so its buttons stay reachable.
+  z-index: 300;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
