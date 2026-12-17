@@ -123,6 +123,8 @@ pre {
 
 :root {
   --d-hover: var(--tertiary-low);
+  --d-link-color: var(--gf-link-color);
+  --d-nav-color--active: var(--gf-link-color);
 
   // .btn-default
   --d-button-default-text-color: var(--primary);
@@ -216,17 +218,17 @@ pre {
 
 .d-editor-button-bar .btn {
   border: none;
-  color: var(--tertiary);
+  color: var(--gf-link-color);
 
   .d-icon {
-    color: var(--tertiary);
+    color: var(--gf-link-color);
   }
 
   &:hover {
     background: var(--tertiary-low);
 
     .d-icon {
-      color: var(--tertiary);
+      color: var(--gf-link-color);
     }
   }
 }
@@ -261,7 +263,7 @@ header.d-header {
   background: var(--tertiary-low);
 
   .d-icon {
-    color: var(--tertiary);
+    color: var(--gf-link-color);
   }
 }
 
@@ -358,17 +360,17 @@ header.d-header {
 
 .modal .modal-body {
   label .d-icon {
-    color: var(--tertiary);
+    color: var(--gf-link-color);
   }
 }
 
 .user-main {
   .staff-counters {
     background: var(--tertiary-low);
-    color: var(--tertiary);
+    color: var(--gf-link-color);
 
     a {
-      color: var(--tertiary);
+      color: var(--gf-link-color);
     }
 
     span {
@@ -467,7 +469,7 @@ span.user-title {
 .select-kit.dropdown-select-box .dropdown-select-box-header {
   &:hover {
     .d-icon {
-      color: var(--tertiary);
+      color: var(--gf-link-color);
     }
   }
 }
@@ -618,6 +620,10 @@ body.has-full-page-chat {
   p {
     margin: 0;
     flex: 1 1 20em;
+
+    a {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -636,4 +642,41 @@ html.fullscreen-composer .analytics-consent {
   margin: 1em 0;
   text-align: center;
   font-size: var(--font-down-1);
+}
+
+@each $level in low, med, high {
+  .heatmap-#{$level},
+  .heatmap-#{$level} a,
+  .heatmap-#{$level} .d-icon,
+  .heatmap-#{$level} .d-button-label {
+    color: var(--gf-heatmap-#{$level}) !important;
+  }
+}
+
+#topic-progress-wrapper #topic-progress,
+.topic-list .topic-excerpt-more,
+.topic-map__contents .topic-map__stats .fk-d-menu__trigger .number,
+.topic-map__contents .topic-map__stats .topic-map__stat .number {
+  color: var(--gf-link-color);
+}
+
+.d-post-accordion {
+  --d-post-accordion-item-link-color: var(--gf-muted-link-color);
+}
+
+.accepted-answers.d-post-accordion {
+  --d-post-accordion-header-color: var(--gf-on-success);
+}
+
+.cooked :is(p, li) a:not(.mention, .mention-group, .hashtag-cooked),
+.category-description a {
+  text-decoration: underline;
+}
+
+.more-topics__browse-more a {
+  text-decoration: underline;
+}
+
+.custom-gated-topic-content--cta__login #cta-login-link {
+  color: var(--primary);
 }

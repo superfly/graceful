@@ -22,6 +22,16 @@ $fresh-produce-focus: dark-light-choose(#10b981, #22c55e);
       hsl(222deg, 31%, 25%),
       hsl(222deg, 35%, 79%)
     )};
+  --primary-medium: #{dark-light-choose(#5b6b94, $primary-medium)};
+  --primary-med-or-secondary-med: #{dark-light-choose(#5b6b94, #8a9fcc)};
+  --primary-med-or-secondary-high: #{dark-light-choose(#5b6b94, #8a9fcc)};
+  --primary-low-mid-or-secondary-high: #{dark-light-choose(#5b6b94, #8a9fcc)};
+  --gf-muted-link-color: #{dark-light-choose(#5b6b94, #8a9fcc)};
+  --gf-on-success: #{dark-light-choose(#14532d, $secondary)};
+  --gf-link-color: #{dark-light-choose($tertiary, #a78bfa)};
+  --gf-heatmap-low: #{dark-light-choose(#86613c, #c4a27a)};
+  --gf-heatmap-med: #{dark-light-choose(#a8490b, #e8a35c)};
+  --gf-heatmap-high: #{dark-light-choose(#b93a0c, #fe7a15)};
 
   // Fresh Produce CSS custom properties
   --fresh-produce-bg: #{$fresh-produce-bg};
