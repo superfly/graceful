@@ -118,7 +118,7 @@ img.avatar {
 
 .nav-pills > li.active > a,
 .nav-pills > li > a.active {
-  color: var(--tertiary);
+  color: var(--gf-link-color);
   background: transparent !important;
 }
 
@@ -141,7 +141,7 @@ nav.post-controls {
           border-radius: 0 4px 4px 0;
         }
         background: var(--tertiary-low);
-        color: var(--tertiary);
+        color: var(--gf-link-color);
       }
     }
   }
@@ -149,7 +149,7 @@ nav.post-controls {
   button:focus,
   button.d-hover {
     background: var(--tertiary-low);
-    color: var(--tertiary);
+    color: var(--gf-link-color);
   }
 }
 
@@ -162,7 +162,7 @@ nav.post-controls {
     // sortable column headers
     border-radius: 4px 4px 0 0;
     background: var(--tertiary-low);
-    color: var(--tertiary);
+    color: var(--gf-link-color);
   }
 }
 
