@@ -22,6 +22,7 @@ $fresh-produce-focus: dark-light-choose(#10b981, #22c55e);
       hsl(222deg, 31%, 25%),
       hsl(222deg, 35%, 79%)
     )};
+  --primary-medium: #{dark-light-choose(#5b6b94, $primary-medium)};
 
   // Fresh Produce CSS custom properties
   --fresh-produce-bg: #{$fresh-produce-bg};

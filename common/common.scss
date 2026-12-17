@@ -618,6 +618,10 @@ body.has-full-page-chat {
   p {
     margin: 0;
     flex: 1 1 20em;
+
+    a {
+      text-decoration: underline;
+    }
   }
 }
 
